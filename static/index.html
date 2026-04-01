@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Moment Score</title>
+<style>
+:root{
+  --bg:#0c1018;--bg2:#121827;--card:#151d2f;--card2:#1b2540;--line:#27314d;
+  --text:#edf2ff;--muted:#91a0c8;--brand:#6ee7c8;--brand2:#7aa2ff;--gold:#f6c86b;
+  --ok:#64d59b;--warn:#f2b867;--danger:#ff8f8f;--shadow:0 20px 60px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}html,body{margin:0;background:radial-gradient(circle at top right,rgba(122,162,255,.18),transparent 26%),radial-gradient(circle at top left,rgba(110,231,200,.12),transparent 22%),var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+a{color:inherit}.app{max-width:1440px;margin:0 auto;padding:24px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:18px}.panel{background:linear-gradient(180deg,rgba(21,29,47,.96),rgba(17,23,37,.98));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.hero-main{padding:28px;position:relative;overflow:hidden}.hero-main:before{content:"";position:absolute;inset:-40% auto auto -10%;width:340px;height:340px;background:radial-gradient(circle,rgba(110,231,200,.2),transparent 64%)}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(110,231,200,.28);border-radius:999px;background:rgba(110,231,200,.08);color:var(--brand);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.hero h1{margin:14px 0 10px;font-size:40px;line-height:1.08;letter-spacing:-.03em}.hero p{margin:0;max-width:780px;color:var(--muted)}.hero-side{padding:22px;display:grid;gap:12px}.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02)}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:12px}.progress-card{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(122,162,255,.06)}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.progress-track{height:10px;background:#0e1422;border-radius:999px;overflow:hidden;border:1px solid #23304a}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .25s ease}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{appearance:none;border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,var(--brand),#c6fff0);color:#081019;font-weight:700;cursor:pointer;transition:transform .15s ease,opacity .15s ease}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.btn.alt{background:#182238;color:var(--text);border:1px solid var(--line)}.btn.warn{background:linear-gradient(135deg,var(--gold),#ffe2a7)}.btn.danger{background:linear-gradient(135deg,var(--danger),#ffd0d0)}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px}.stack{display:grid;gap:18px}.card{padding:18px}.card h2{margin:0 0 6px;font-size:18px}.card .desc{margin:0 0 14px;color:var(--muted);font-size:12px}.field{margin-bottom:12px}.field label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:#0f1526;color:var(--text);font:inherit;outline:none}.field textarea{min-height:98px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand2)}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#121a2d;color:var(--muted);cursor:pointer}.tab.active{background:rgba(122,162,255,.14);color:var(--text);border-color:rgba(122,162,255,.45)}.tab-pane{display:none}.tab-pane.active{display:block}.data-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.data-toolbar input,.data-toolbar select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0f1526;color:var(--text)}.list{display:grid;gap:10px}.row{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}.row-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.title{font-size:15px;font-weight:700}.meta{margin-top:8px;color:var(--muted);font-size:12px;display:flex;gap:12px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;background:#11192b}.chip.ok{color:var(--ok);border-color:rgba(100,213,155,.3);background:rgba(100,213,155,.08)}.chip.warn{color:var(--warn);border-color:rgba(242,184,103,.35);background:rgba(242,184,103,.08)}.chip.err{color:var(--danger);border-color:rgba(255,143,143,.34);background:rgba(255,143,143,.08)}.score{min-width:70px;text-align:right}.score b{font-size:28px}.table-note{font-size:12px;color:var(--muted);margin-bottom:10px}.pagination{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}.sample-list{display:grid;gap:10px;max-height:320px;overflow:auto;padding-right:6px}.sample-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#11192b}.sample-item small{display:block;color:var(--muted)}.toast{position:fixed;right:24px;bottom:24px;padding:12px 16px;border-radius:14px;background:#121b2e;border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:all .25s ease;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}@media (max-width:1100px){.hero,.layout{grid-template-columns:1fr}}@media (max-width:760px){.hero h1{font-size:32px}.split,.stat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <div class="panel hero-main">
+      <span class="eyebrow">Open Source · Heat Start Feed Lab</span>
+      <h1>Open Moment Score</h1>
+      <p>一个面向内容冷启动 / 热启动的 AI 文本筛选工作台。导入原始数据、维护人工样本、接入硅基流动 DeepSeek、按 100 条一批打分、展示处理结果，并按分数导出 Excel / SQL。</p>
+      <div class="toolbar">
+        <button class="btn" id="runScoreBtn">开始打分</button>
+        <button class="btn alt" id="refreshStatsBtn">刷新统计</button>
+        <button class="btn alt" id="refreshSimilarBtn">刷新样本召回</button>
+      </div>
+    </div>
+    <div class="panel hero-side">
+      <div class="stat-grid">
+        <div class="stat"><b id="statRaw">0</b><span>原始数据</span></div>
+        <div class="stat"><b id="statScored">0</b><span>已处理</span></div>
+        <div class="stat"><b id="statPassed">0</b><span>合格样本</span></div>
+        <div class="stat"><b id="statAvg">0</b><span>平均分</span></div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top"><strong>任务进度</strong><span id="progressState" class="note">空闲</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="meta" style="margin-top:10px"><span>总数 <b id="progressTotal">0</b></span><span>已处理 <b id="progressProcessed">0</b></span><span>成功 <b id="progressSuccess">0</b></span><span>失败 <b id="progressFailed">0</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layout">
+    <div class="stack">
+      <div class="panel card">
+        <h2>大模型配置</h2>
+        <p class="desc">默认适配硅基流动 DeepSeek，使用 OpenAI 兼容 `chat/completions`。</p>
+        <div class="field"><label>API Key</label><input id="cfg-api_key" placeholder="填入硅基流动 API Key"></div>
+        <div class="split">
+          <div class="field"><label>Base URL</label><input id="cfg-base_url" value="https://api.siliconflow.cn/v1"></div>
+          <div class="field"><label>Model</label><input id="cfg-model" value="deepseek-ai/DeepSeek-V3"></div>
+        </div>
+        <div class="split">
+          <div class="field"><label>Pass Score</label><input id="cfg-pass_score" type="number" min="0" max="100" value="70"></div>
+          <div class="field"><label>Batch Size</label><input id="cfg-batch_size" type="number" min="1" max="100" value="100"></div>
+        </div>
+        <div class="field"><label>Prompt</label><textarea id="cfg-prompt"></textarea></div>
+        <button class="btn" id="saveConfigBtn">保存配置</button>
+      </div>
+
+      <div class="panel card">
+        <h2>人工样本</h2>
+        <p class="desc">支持批量粘贴样本标题，用于引导模型贴近你的口味。</p>
+        <div class="field"><label>批量样本（每行一条）</label><textarea id="sampleBatchInput" placeholder="今晚有人吗&#10;找喝酒搭子&#10;有一起出来玩的么"></textarea></div>
+        <div class="toolbar">
+          <button class="btn" id="addSampleBatchBtn">批量添加</button>
+          <button class="btn alt" id="reloadSamplesBtn">刷新样本</button>
+        </div>
+        <div id="sampleList" class="sample-list" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel card">
+        <h2>数据导入 & 导出</h2>
+        <p class="desc">导入 CSV 后，原始数据会进入 SQLite；处理完成后可按分数导出。</p>
+        <div class="field"><label>CSV 文件</label><input id="csvFile" type="file" accept=".csv"></div>
+        <div class="toolbar">
+          <button class="btn" id="importBtn">导入 CSV</button>
+          <button class="btn warn" id="exportExcelBtn">导出 Excel</button>
+          <button class="btn alt" id="exportSqlBtn">导出 SQL</button>
+        </div>
+        <div class="note" style="margin-top:10px">导出时会读取右侧“处理结果”里的最低分与合格筛选条件。</div>
+      </div>
+
+      <div class="panel card">
+        <h2>样本召回</h2>
+        <p class="desc">基于样本文本在原始数据中找相似标题，方便人工扩样。</p>
+        <div class="field"><label>自定义召回查询（可留空）</label><input id="similarQuery" placeholder="留空时自动使用样本标题"></div>
+        <button class="btn alt" id="runSimilarBtn">查相似文本</button>
+        <div id="similarList" class="list" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel card">
+        <div class="tabs">
+          <button class="tab active" data-tab="raw">原始数据</button>
+          <button class="tab" data-tab="scored">处理结果</button>
+        </div>
+
+        <div id="tab-raw" class="tab-pane active">
+          <div class="data-toolbar">
+            <input id="rawQuery" placeholder="搜索标题 / 城市 / source_id">
+            <button class="btn alt" id="rawSearchBtn">搜索</button>
+          </div>
+          <div class="table-note">展示导入后的原始数据，不包含 AI 分数。</div>
+          <div id="rawList" class="list"></div>
+          <div class="pagination">
+            <button class="btn alt" id="rawPrevBtn">上一页</button>
+            <span id="rawPageInfo" class="note">1 / 1</span>
+            <button class="btn alt" id="rawNextBtn">下一页</button>
+          </div>
+        </div>
+
+        <div id="tab-scored" class="tab-pane">
+          <div class="data-toolbar">
+            <input id="scoredQuery" placeholder="搜索标题 / 城市 / 原因">
+            <input id="minScore" type="number" min="0" max="100" value="70" style="width:110px">
+            <label class="note" style="display:flex;align-items:center;gap:6px"><input id="passedOnly" type="checkbox" checked style="width:auto">只看合格</label>
+            <button class="btn alt" id="scoredSearchBtn">筛选</button>
+          </div>
+          <div class="table-note">展示 AI 处理后的结果，可按分数筛选并导出。</div>
+          <div id="scoredList" class="list"></div>
+          <div class="pagination">
+            <button class="btn alt" id="scoredPrevBtn">上一页</button>
+            <span id="scoredPageInfo" class="note">1 / 1</span>
+            <button class="btn alt" id="scoredNextBtn">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
+const state = {
+  rawPage: 1,
+  rawTotal: 0,
+  rawPageSize: 12,
+  scoredPage: 1,
+  scoredTotal: 0,
+  scoredPageSize: 12,
+  progressTimer: null,
+};
+
+function toast(message){
+  const el = $('#toast');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+async function api(path, options = {}){
+  const response = await fetch('/api' + path, {
+    headers: options.body instanceof FormData ? undefined : {'Content-Type':'application/json'},
+    ...options,
+  });
+  if(!response.ok){
+    throw new Error(await response.text());
+  }
+  const contentType = response.headers.get('content-type') || '';
+  if(contentType.includes('application/json')) return response.json();
+  return response;
+}
+
+function scoreClass(score){
+  if(score >= 85) return 'ok';
+  if(score >= 70) return 'warn';
+  return 'err';
+}
+
+function renderPageInfo(total, page, pageSize, el){
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  $(el).textContent = `${page} / ${pages}`;
+}
+
+function setTab(name){
+  $$('.tab').forEach(tab => tab.classList.toggle('active', tab.dataset.tab === name));
+  $$('.tab-pane').forEach(pane => pane.classList.toggle('active', pane.id === 'tab-' + name));
+}
+
+async function loadConfig(){
+  const data = await api('/config');
+  ['api_key','base_url','model','prompt','pass_score','batch_size'].forEach(key => {
+    const el = $('#cfg-' + key);
+    if(el) el.value = data[key] || '';
+  });
+}
+
+async function saveConfig(){
+  const body = {};
+  ['api_key','base_url','model','prompt','pass_score','batch_size'].forEach(key => body[key] = $('#cfg-' + key).value.trim());
+  await api('/config', {method:'POST', body: JSON.stringify(body)});
+  toast('配置已保存');
+}
+
+async function loadStats(){
+  const data = await api('/stats');
+  $('#statRaw').textContent = data.total_raw || 0;
+  $('#statScored').textContent = data.total_scored || 0;
+  $('#statPassed').textContent = data.total_passed || 0;
+  $('#statAvg').textContent = data.avg_score || 0;
+}
+
+async function loadProgress(){
+  const data = await api('/progress');
+  const total = data.total || 0;
+  const processed = data.processed || 0;
+  const success = data.success || 0;
+  const failed = data.failed || 0;
+  const running = !!data.running;
+  $('#progressState').textContent = running ? '运行中' : (data.status || '空闲');
+  $('#progressTotal').textContent = total;
+  $('#progressProcessed').textContent = processed;
+  $('#progressSuccess').textContent = success;
+  $('#progressFailed').textContent = failed;
+  const percent = total ? Math.round(processed / total * 100) : 0;
+  $('#progressBar').style.width = percent + '%';
+  $('#runScoreBtn').disabled = running;
+  if(running){
+    clearTimeout(state.progressTimer);
+    state.progressTimer = setTimeout(refreshAllProgress, 2000);
+  }
+}
+
+async function refreshAllProgress(){
+  await Promise.all([loadStats(), loadProgress()]);
+}
+
+async function loadSamples(){
+  const data = await api('/samples');
+  const wrap = $('#sampleList');
+  wrap.innerHTML = '';
+  if(!data.length){
+    wrap.innerHTML = '<div class="empty">还没有人工样本，先加几条你认为优质的标题。</div>';
+    return;
+  }
+  data.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'sample-item';
+    row.innerHTML = `<div><strong>${item.title}</strong><small>${item.note || '人工样本'}</small></div><button class="btn danger" data-id="${item.id}">删除</button>`;
+    row.querySelector('button').addEventListener('click', async () => {
+      await api('/samples/' + item.id, {method:'DELETE'});
+      toast('样本已删除');
+      loadSamples();
+      loadStats();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+async function addSampleBatch(){
+  const titles = $('#sampleBatchInput').value.split('\n').map(v => v.trim()).filter(Boolean);
+  if(!titles.length) return toast('请先粘贴样本标题');
+  const data = await api('/samples/batch', {method:'POST', body: JSON.stringify({titles})});
+  $('#sampleBatchInput').value = '';
+  toast(`已添加 ${data.count} 条样本`);
+  await loadSamples();
+  await loadStats();
+}
+
+async function importCsv(){
+  const file = $('#csvFile').files[0];
+  if(!file) return toast('请先选择 CSV 文件');
+  const body = new FormData();
+  body.append('file', file);
+  const result = await api('/import/csv', {method:'POST', body});
+  toast(`导入完成：${result.inserted} 条，跳过 ${result.skipped} 条`);
+  await Promise.all([loadStats(), loadRaw(), loadSimilar()]);
+}
+
+function rawRowTemplate(item){
+  return `<div class="row"><div class="row-top"><div><div class="title">${item.title}</div><div class="meta"><span>source_id: ${item.source_id}</span><span>城市: ${item.city || '-'}</span><span>创建时间: ${item.created_at || '-'}</span></div></div></div></div>`;
+}
+
+async function loadRaw(){
+  const query = encodeURIComponent($('#rawQuery').value.trim());
+  const data = await api(`/items/raw?page=${state.rawPage}&page_size=${state.rawPageSize}&query=${query}`);
+  state.rawTotal = data.total;
+  const wrap = $('#rawList');
+  wrap.innerHTML = data.items.length ? data.items.map(rawRowTemplate).join('') : '<div class="empty">暂无原始数据，先导入 CSV。</div>';
+  renderPageInfo(data.total, data.page, data.page_size, '#rawPageInfo');
+}
+
+function scoredRowTemplate(item){
+  const score = item.score ?? '-';
+  const chipClass = item.status === 'success' ? scoreClass(Number(item.score || 0)) : 'err';
+  const passedChip = item.passed ? '<span class="chip ok">合格</span>' : '<span class="chip">待观察</span>';
+  const reason = item.error_text || item.reason || '暂无说明';
+  return `<div class="row"><div class="row-top"><div><div class="title">${item.title}</div><div class="meta"><span>城市: ${item.city || '-'}</span><span>模型: ${item.model || '-'}</span><span>处理时间: ${item.scored_at || '-'}</span></div><div class="meta"><span class="chip ${chipClass}">${item.status === 'success' ? '已评分' : '异常'}</span>${passedChip}<span class="chip">相似样本: ${item.matched_sample || '无'}</span></div><div class="note" style="margin-top:8px">${reason}</div></div><div class="score"><b>${score}</b></div></div></div>`;
+}
+
+async function loadScored(){
+  const query = encodeURIComponent($('#scoredQuery').value.trim());
+  const minScore = Number($('#minScore').value || 0);
+  const passedOnly = $('#passedOnly').checked;
+  const data = await api(`/items/scored?page=${state.scoredPage}&page_size=${state.scoredPageSize}&query=${query}&min_score=${minScore}&passed_only=${passedOnly}`);
+  state.scoredTotal = data.total;
+  const wrap = $('#scoredList');
+  wrap.innerHTML = data.items.length ? data.items.map(scoredRowTemplate).join('') : '<div class="empty">还没有处理结果，先运行一次打分。</div>';
+  renderPageInfo(data.total, data.page, data.page_size, '#scoredPageInfo');
+}
+
+async function runScoring(){
+  const force_rescore = false;
+  const limit = null;
+  await api('/score/run', {method:'POST', body: JSON.stringify({force_rescore, limit})});
+  toast('打分任务已启动');
+  await refreshAllProgress();
+}
+
+async function loadSimilar(){
+  const q = encodeURIComponent($('#similarQuery').value.trim());
+  const data = await api(`/similar?limit=12&q=${q}`);
+  const wrap = $('#similarList');
+  wrap.innerHTML = data.length ? data.map(item => `<div class="row"><div class="title">${item.title}</div><div class="meta"><span>${item.city || '-'}</span><span>${item.created_at || '-'}</span></div></div>`).join('') : '<div class="empty">暂无可召回的相似文本。</div>';
+}
+
+function downloadFile(url){
+  window.open(url, '_blank');
+}
+
+$('#saveConfigBtn').addEventListener('click', saveConfig);
+$('#addSampleBatchBtn').addEventListener('click', addSampleBatch);
+$('#reloadSamplesBtn').addEventListener('click', loadSamples);
+$('#importBtn').addEventListener('click', importCsv);
+$('#runScoreBtn').addEventListener('click', runScoring);
+$('#refreshStatsBtn').addEventListener('click', refreshAllProgress);
+$('#runSimilarBtn').addEventListener('click', loadSimilar);
+$('#refreshSimilarBtn').addEventListener('click', loadSimilar);
+$('#rawSearchBtn').addEventListener('click', ()=>{state.rawPage = 1; loadRaw();});
+$('#scoredSearchBtn').addEventListener('click', ()=>{state.scoredPage = 1; loadScored();});
+$('#rawPrevBtn').addEventListener('click', ()=>{if(state.rawPage>1){state.rawPage--;loadRaw();}});
+$('#rawNextBtn').addEventListener('click', ()=>{if(state.rawPage * state.rawPageSize < state.rawTotal){state.rawPage++;loadRaw();}});
+$('#scoredPrevBtn').addEventListener('click', ()=>{if(state.scoredPage>1){state.scoredPage--;loadScored();}});
+$('#scoredNextBtn').addEventListener('click', ()=>{if(state.scoredPage * state.scoredPageSize < state.scoredTotal){state.scoredPage++;loadScored();}});
+$('#exportExcelBtn').addEventListener('click', ()=> downloadFile(`/api/export/excel?min_score=${Number($('#minScore').value || 70)}&passed_only=${$('#passedOnly').checked}`));
+$('#exportSqlBtn').addEventListener('click', ()=> downloadFile(`/api/export/sql?min_score=${Number($('#minScore').value || 70)}&passed_only=${$('#passedOnly').checked}`));
+$$('.tab').forEach(tab=>tab.addEventListener('click', ()=>{setTab(tab.dataset.tab);}));
+
+(async function bootstrap(){
+  try{
+    await Promise.all([loadConfig(), loadStats(), loadProgress(), loadSamples(), loadRaw(), loadScored(), loadSimilar()]);
+  }catch(err){
+    console.error(err);
+    toast('初始化失败，请查看控制台');
+  }
+})();
+</script>
+</body>
+</html>

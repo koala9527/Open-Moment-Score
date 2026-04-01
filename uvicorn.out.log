@@ -1,0 +1,11 @@
+INFO:     127.0.0.1:64757 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64926 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64926 - "GET /api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64931 - "GET /api/progress HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64927 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64933 - "GET /api/items/raw?page=1&page_size=12&query= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64934 - "GET /api/items/scored?page=1&page_size=12&query=&min_score=70&passed_only=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64932 - "GET /api/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64926 - "GET /api/similar?limit=12&q= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64926 - "GET /favicon.ico HTTP/1.1" 404 Not Found
